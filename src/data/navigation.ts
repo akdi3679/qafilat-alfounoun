@@ -1,9 +1,44 @@
+
+
+
 export type IconName =
-  | "home" | "info" | "calendar" | "tv" | "bag" | "mail" | "cart"
-  | "menu" | "close" | "globe" | "check" | "phone" | "pin" | "external"
-  | "chevronLeft" | "chevronRight" | "arrowRight" | "cookie" | "sparkles"
-  | "user" | "plus" | "minus" | "play" | "grid" | "gamepad" | "star"
-  | "sound" | "mute" | "facebook" | "instagram" | "tiktok" | "youtube";
+  | "check"
+  | "phone"
+  | "info"
+  | "menu"
+  | "home"
+  | "calendar"
+  | "tv"
+  | "bag"
+  | "mail"
+  | "cart"
+  | "close"
+  | "globe"
+  | "pin"
+  | "external"
+  | "chevronLeft"
+  | "chevronRight"
+  | "arrowRight"
+  | "play"
+  | "pause"
+  | "mute"
+  | "sound"
+  | "user"
+  | "search"
+  | "plus"
+  | "minus"
+  | "star"
+  | "sparkles"     // ← Added
+  | "gamepad"      // ← Added
+  | "heart"        // ← Added
+  | "palette"      // ← Added
+  | "cake"         // ← Added
+  | "puppet"       // ← Added
+  | "face"         // ← Added
+  | "school"       // ← Added
+  | "youtube";
+
+
 export interface NavItem { href: string; labelKey: string; icon: IconName }
 
 export const mainNav: NavItem[] = [

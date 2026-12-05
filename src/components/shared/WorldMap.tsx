@@ -23,7 +23,7 @@ export function WorldMap() {
   const t = useTranslations("home.map");
   const [activePlace, setActivePlace] = useState<VisitedPlace | null>(null);
   const [position, setPosition] = useState<{ coordinates: [number, number]; zoom: number }>({
-    coordinates: [mapConfig.hq.lng, mapConfig.hq.lat],
+    coordinates: mapConfig.hq.coords,
     zoom: 1,
   });
 
@@ -33,9 +33,7 @@ export function WorldMap() {
     <div className="relative w-full overflow-hidden rounded-[40px] border border-gray-100 bg-white shadow-lg">
       <ComposableMap
         projection="geoMercator"
-        projectionConfig={{
-          scale: 4500,
-        }}
+        projectionConfig={{ scale: 4500 }}
         style={{ width: "100%", height: "auto", background: "#ffffff" }}
       >
         <ZoomableGroup
@@ -56,9 +54,9 @@ export function WorldMap() {
                   stroke="#cbd5e1"
                   strokeWidth={0.8}
                   style={{
-                    default: { outline: "none" },
-                    hover: { outline: "none", fill: "#f8fafc" },
-                    pressed: { outline: "none" },
+                    default: { outline: "none" } as React.CSSProperties,
+                    hover: { outline: "none", fill: "#f8fafc" } as React.CSSProperties,
+                    pressed: { outline: "none" } as React.CSSProperties,
                   }}
                 />
               ))
@@ -69,11 +67,11 @@ export function WorldMap() {
           {visitedPlaces.map((place) => (
             <Marker
               key={place.id}
-              coordinates={[place.lng, place.lat]}
+              coordinates={place.coords}
               onClick={() => setActivePlace(place)}
-              style={{ outline: "none", cursor: "pointer" }}
+              style={{ outline: "none", cursor: "pointer" } as React.CSSProperties}
             >
-              <g style={{ outline: "none" }}>
+              <g style={{ outline: "none" } as React.CSSProperties}>
                 <circle r={8} fill={SECONDARY} opacity={0.3} />
                 <circle r={5} fill={PRIMARY} />
               </g>
@@ -83,11 +81,11 @@ export function WorldMap() {
           {/* HQ marker — ring with transparent center so visited points show through */}
           <Marker
             key="hq"
-            coordinates={[hq.lng, hq.lat]}
-            onClick={() => setActivePlace({ ...hq, isHq: true })}
-            style={{ outline: "none", cursor: "pointer" }}
+            coordinates={hq.coords}
+            onClick={() => setActivePlace(hq)}
+            style={{ outline: "none", cursor: "pointer" } as React.CSSProperties}
           >
-            <g style={{ outline: "none" }}>
+            <g style={{ outline: "none" } as React.CSSProperties}>
               {/* Outer ring */}
               <circle r={16} fill="none" stroke={PRIMARY} strokeWidth={3} />
               {/* Inner ring */}
@@ -104,7 +102,7 @@ export function WorldMap() {
         <div className="absolute bottom-4 left-4 z-20 max-w-[240px] rounded-2xl border border-gray-100 bg-white p-4 shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h4 className="font-bold text-dark text-base">
+              <h4 className="text-base font-bold text-dark">
                 {activePlace.isHq ? t("ourLocation") : t(activePlace.nameKey)}
               </h4>
               <p className="mt-1 text-xs text-gray-500">
@@ -129,7 +127,7 @@ export function WorldMap() {
       )}
 
       {/* Zoom controls */}
-      <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
+      <div className="absolute right-4 top-4 z-10 flex flex-col gap-2">
         <button
           onClick={() => setPosition((p) => ({ ...p, zoom: Math.min(p.zoom + 1, 10) }))}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-gray-50"
