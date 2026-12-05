@@ -13,18 +13,18 @@ import { cn } from "@/lib/utils";
 
 const AUTO_MS = 5000;
 
-
 function EventCard({ event, locale }: { event: EventItem; locale: Locale }) {
   const t = useTranslations("home.events");
   const [failed, setFailed] = useState(false);
-  const date = new Intl.DateTimeFormat(locale === "ar" ? "ar-TN" : "fr-FR", {
+  const rtl = locale === "ar";
+  const date = new Intl.DateTimeFormat(rtl ? "ar-TN" : "fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",
   }).format(new Date(event.date));
 
   return (
-    <article className="group relative h-full w-full overflow-hidden">
+    <article dir={rtl ? "rtl" : "ltr"} className="group relative h-full w-full overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30">
         {!failed && (
           <Image
@@ -49,27 +49,24 @@ function EventCard({ event, locale }: { event: EventItem; locale: Locale }) {
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
 
-      <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 md:p-12">
+      <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-start sm:p-8 md:p-12">
         <h3 className="mb-2 text-xl font-black text-white drop-shadow-lg sm:mb-3 sm:text-2xl md:text-4xl lg:text-5xl">
           {t(event.titleKey)}
         </h3>
-        
-        {/* Added dir="ltr" to keep icon + text alignment clean in both languages */}
         <div className="flex flex-wrap items-center gap-3 text-xs text-white/90 sm:gap-4 sm:text-sm md:text-base">
-          <span className="flex items-center gap-1.5 sm:gap-2" dir="ltr">
-            <Icon name="calendar" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            {date}
+          <span className="flex items-center gap-1.5 sm:gap-2">
+            <Icon name="calendar" className="h-3.5 w-3.5 flex-shrink-0 sm:h-4 sm:w-4" />
+            <span dir={rtl ? "rtl" : "ltr"}>{date}</span>
           </span>
-          <span className="flex items-center gap-1.5 sm:gap-2" dir="ltr">
-            <Icon name="pin" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            {t(event.locationKey)}
+          <span className="flex items-center gap-1.5 sm:gap-2">
+            <Icon name="pin" className="h-3.5 w-3.5 flex-shrink-0 sm:h-4 sm:w-4" />
+            <span>{t(event.locationKey)}</span>
           </span>
         </div>
       </div>
     </article>
   );
 }
-
 
 export function EventsSection() {
   const locale = useLocale() as Locale;
@@ -199,7 +196,10 @@ export function EventsSection() {
           </div>
 
           {count > 1 && (
-            <div className="absolute end-4 bottom-4 z-20 flex flex-col items-center gap-3 sm:end-6 sm:bottom-6">
+            <div
+              dir="ltr"
+              className="absolute bottom-4 right-4 z-20 flex flex-col items-center gap-3 sm:bottom-6 sm:right-6"
+            >
               <div className="flex flex-col gap-2">
                 <button
                   type="button"
@@ -208,7 +208,7 @@ export function EventsSection() {
                   aria-label={tc("prev")}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 disabled:opacity-30 sm:h-11 sm:w-11"
                 >
-                  <Icon name="chevronLeft" className={cn("h-5 w-5 sm:h-6 sm:w-6", rtl && "rotate-180")} />
+                  <Icon name="chevronLeft" className="h-5 w-5 sm:h-6 sm:w-6" />
                 </button>
                 <button
                   type="button"
@@ -217,7 +217,7 @@ export function EventsSection() {
                   aria-label={tc("next")}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 disabled:opacity-30 sm:h-11 sm:w-11"
                 >
-                  <Icon name="chevronRight" className={cn("h-5 w-5 sm:h-6 sm:w-6", rtl && "rotate-180")} />
+                  <Icon name="chevronRight" className="h-5 w-5 sm:h-6 sm:w-6" />
                 </button>
               </div>
 

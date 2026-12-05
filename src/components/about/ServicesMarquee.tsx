@@ -53,7 +53,6 @@ export function ServicesMarquee() {
       last = now;
 
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft;
-
       if (!reduce && !paused && inView) pos += (SPEED * dt) / 1000;
 
       wrap();
@@ -98,11 +97,11 @@ export function ServicesMarquee() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute start-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-r from-cream to-transparent" />
-      <div className="pointer-events-none absolute end-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-l from-cream to-transparent" />
+      {/* physical sides — never flip with locale */}
+      <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-r from-cream to-transparent" />
+      <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-l from-cream to-transparent" />
 
-      {/* Removed dir="ltr" so masks and text flow naturally in Arabic */}
-      <div ref={scrollerRef} className="svc-loop overflow-x-auto py-4">
+      <div ref={scrollerRef} dir="ltr" className="svc-loop overflow-x-auto py-4">
         <div className="flex w-max">
           {Array.from({ length: COPIES }).flatMap((_, copy) =>
             aboutServiceCards.map((s) => (

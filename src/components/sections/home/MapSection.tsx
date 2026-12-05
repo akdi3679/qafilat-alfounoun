@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icons";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
@@ -7,7 +8,6 @@ import { WorldMap } from "@/components/shared/WorldMap";
 import { coverageCities, mapLinkUrl } from "@/data/map";
 import { brand, type Locale } from "@/data/brand";
 import { cn } from "@/lib/utils";
-import { useMemo } from "react";
 
 export function MapSection() {
   const locale = useLocale() as Locale;
@@ -15,12 +15,14 @@ export function MapSection() {
   const rtl = locale === "ar";
 
   const cityLines = useMemo(() => {
-    const lines: typeof coverageCities[] = [];
+    const lines: (typeof coverageCities)[] = [];
     for (let i = 0; i < coverageCities.length; i += 3) {
       lines.push(coverageCities.slice(i, i + 3));
     }
     return lines;
   }, []);
+
+  const cityLabel = (key: string) => t(key.startsWith("cities.") ? key : `cities.${key}`);
 
   return (
     <section className="relative overflow-hidden bg-cream py-20">
@@ -35,25 +37,23 @@ export function MapSection() {
                 {t("coverage")}
               </p>
 
-              <div className="space-y-3 mb-8">
+              <div className="mb-8 space-y-3">
                 {cityLines.map((line, lineIdx) => (
-                  <div key={lineIdx} className="marquee-container rounded-2xl py-3 shadow-sm">
-                    {/* Removed dir="ltr" so Arabic text renders correctly */}
-                    <div 
-                      className={cn(
-                        "marquee-track",
-                        lineIdx % 2 === 0 
-                          ? "animate-[marquee_25s_linear_infinite]" 
-                          : "animate-[marquee_30s_linear_infinite_reverse]"
-                      )}
-                    >
+                  <div
+                    key={lineIdx}
+                    dir="ltr"
+                    className="marquee-container overflow-hidden rounded-2xl py-3 shadow-sm"
+                  >
+                    <div className={cn("map-city-track", lineIdx % 2 === 1 && "is-reverse")}>
                       {[...line, ...line, ...line].map((city, cityIdx) => (
                         <span
-                          key={cityIdx}
-                          className="mx-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-dark shadow-sm whitespace-nowrap"
+                          key={`${city.id}-${cityIdx}`}
+                          dir={rtl ? "rtl" : "ltr"}
+                          aria-hidden={cityIdx >= line.length}
+                          className="me-3 inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-dark shadow-sm"
                         >
-                          <Icon name="pin" className="h-4 w-4 text-primary" />
-                          {t(city.key)}
+                          <Icon name="pin" className="h-4 w-4 flex-shrink-0 text-primary" />
+                          {cityLabel(city.key)}
                         </span>
                       ))}
                     </div>

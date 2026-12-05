@@ -529,3 +529,27 @@ svg *:focus-visible {
     height: 74vh;
   }
 }
+
+
+
+/* ── Map coverage cities: locale-independent seamless marquee ── */
+@keyframes mapCityLoop {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.3333%); }
+}
+.map-city-track {
+  display: flex;
+  width: max-content;
+  animation: mapCityLoop 26s linear infinite;
+}
+.map-city-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+.marquee-container:hover .map-city-track,
+.marquee-container:focus-within .map-city-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-city-track { animation: none; }
+}
