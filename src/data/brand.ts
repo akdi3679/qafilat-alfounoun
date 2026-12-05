@@ -1,4 +1,6 @@
-export type Locale = "fr" | "ar";
+export const locales = ["fr", "ar"] as const;
+export type Locale = (typeof locales)[number];
+
 
 export const brand = {
   logo: "/logo.png",

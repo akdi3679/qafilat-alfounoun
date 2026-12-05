@@ -18,12 +18,16 @@ const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
 const PRIMARY = "#9f3fff";
 const SECONDARY = "#FFB23F";
 
+// ... imports ...
+
 export function WorldMap() {
   const locale = useLocale() as Locale;
   const t = useTranslations("home.map");
   const [activePlace, setActivePlace] = useState<VisitedPlace | null>(null);
+  
+  // Fix: explicitly cast coordinates to [number, number]
   const [position, setPosition] = useState<{ coordinates: [number, number]; zoom: number }>({
-    coordinates: mapConfig.hq.coords,
+    coordinates: mapConfig.hq.coords as [number, number],
     zoom: 1,
   });
 
@@ -43,7 +47,6 @@ export function WorldMap() {
           minZoom={1}
           maxZoom={10}
         >
-          {/* Pure white world map */}
           <Geographies geography={GEO_URL}>
             {({ geographies }) =>
               geographies.map((geo) => (
@@ -53,44 +56,42 @@ export function WorldMap() {
                   fill="#ffffff"
                   stroke="#cbd5e1"
                   strokeWidth={0.8}
-                  style={{
-                    default: { outline: "none" } as React.CSSProperties,
-                    hover: { outline: "none", fill: "#f8fafc" } as React.CSSProperties,
-                    pressed: { outline: "none" } as React.CSSProperties,
-                  }}
+                  // Fix: cast the entire style object to 'any' to satisfy react-simple-maps
+                  style={
+                    {
+                      default: { outline: "none" },
+                      hover: { outline: "none", fill: "#f8fafc" },
+                      pressed: { outline: "none" },
+                    } as any
+                  }
                 />
               ))
             }
           </Geographies>
 
-          {/* Visited places (6 points) */}
           {visitedPlaces.map((place) => (
             <Marker
               key={place.id}
-              coordinates={place.coords}
+              coordinates={place.coords as [number, number]} // Fix: explicit cast
               onClick={() => setActivePlace(place)}
-              style={{ outline: "none", cursor: "pointer" } as React.CSSProperties}
+              style={{ outline: "none", cursor: "pointer" } as any}
             >
-              <g style={{ outline: "none" } as React.CSSProperties}>
+              <g style={{ outline: "none" } as any}>
                 <circle r={8} fill={SECONDARY} opacity={0.3} />
                 <circle r={5} fill={PRIMARY} />
               </g>
             </Marker>
           ))}
 
-          {/* HQ marker — ring with transparent center so visited points show through */}
           <Marker
             key="hq"
-            coordinates={hq.coords}
+            coordinates={hq.coords as [number, number]} // Fix: explicit cast
             onClick={() => setActivePlace(hq)}
-            style={{ outline: "none", cursor: "pointer" } as React.CSSProperties}
+            style={{ outline: "none", cursor: "pointer" } as any}
           >
-            <g style={{ outline: "none" } as React.CSSProperties}>
-              {/* Outer ring */}
+            <g style={{ outline: "none" } as any}>
               <circle r={16} fill="none" stroke={PRIMARY} strokeWidth={3} />
-              {/* Inner ring */}
               <circle r={10} fill="none" stroke={PRIMARY} strokeWidth={2} opacity={0.5} />
-              {/* Center dot (small, so you can see through it) */}
               <circle r={2} fill={PRIMARY} />
             </g>
           </Marker>

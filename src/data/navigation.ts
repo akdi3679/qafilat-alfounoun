@@ -6,6 +6,7 @@ export type IconName =
   | "phone"
   | "info"
   | "menu"
+  | "search"
   | "home"
   | "calendar"
   | "tv"
@@ -24,20 +25,23 @@ export type IconName =
   | "mute"
   | "sound"
   | "user"
-  | "search"
   | "plus"
   | "minus"
   | "star"
-  | "sparkles"     // ← Added
-  | "gamepad"      // ← Added
-  | "heart"        // ← Added
-  | "palette"      // ← Added
-  | "cake"         // ← Added
-  | "puppet"       // ← Added
-  | "face"         // ← Added
-  | "school"       // ← Added
-  | "youtube";
-
+  | "sparkles"
+  | "gamepad"
+  | "heart"
+  | "palette"
+  | "cake"
+  | "puppet"
+  | "face"
+  | "school"
+  | "youtube"
+  | "facebook"
+  | "instagram"
+  | "tiktok"
+  | "cookie"
+  | "grid";
 
 export interface NavItem { href: string; labelKey: string; icon: IconName }
 
