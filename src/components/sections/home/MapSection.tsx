@@ -42,25 +42,26 @@ export function MapSection() {
 <div className="space-y-3 mb-8">
   {cityLines.map((line, lineIdx) => (
     <div key={lineIdx} className="marquee-container rounded-2xl  py-3 shadow-sm">
-      <div 
-        className={cn(
-          "marquee-track",
-          lineIdx % 2 === 0 
-            ? "animate-[marquee_25s_linear_infinite]" 
-            : "animate-[marquee_30s_linear_infinite_reverse]"
-        )}
-      >
-        {/* Duplicate content for seamless loop */}
-        {[...line, ...line, ...line].map((city, cityIdx) => (
-          <span
-            key={cityIdx}
-            className="mx-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-dark shadow-sm whitespace-nowrap"
-          >
-            <Icon name="pin" className="h-4 w-4 text-primary" />
-            {t(city.key)}
-          </span>
-        ))}
-      </div>
+<div 
+  dir="ltr"
+  className={cn(
+    "marquee-track",
+    lineIdx % 2 === 0 
+      ? "animate-[marquee_25s_linear_infinite]" 
+      : "animate-[marquee_30s_linear_infinite_reverse]"
+  )}
+>
+  {/* Duplicate content for seamless loop */}
+  {[...line, ...line, ...line].map((city, cityIdx) => (
+    <span
+      key={cityIdx}
+      className="mx-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-dark shadow-sm whitespace-nowrap"
+    >
+      <Icon name="pin" className="h-4 w-4 text-primary" />
+      {t(city.key)}
+    </span>
+  ))}
+</div>
     </div>
   ))}
 </div>

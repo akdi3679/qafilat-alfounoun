@@ -184,6 +184,7 @@ export function EventsSection() {
         >
           <div
             ref={ref}
+            dir="ltr"
             className="carousel-track flex h-[25vh] min-h-[220px] snap-x snap-mandatory overflow-x-auto sm:h-[28vh] md:h-[30vh]"
           >
             {events.map((event) => (

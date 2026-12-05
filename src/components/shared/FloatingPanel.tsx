@@ -28,14 +28,18 @@ export function FloatingPanel() {
     if (stripped.startsWith("/reservation")) return;
     const last = window.localStorage.getItem(settings.panel.key);
     const now = Date.now();
-    if (last && now - Number.parseInt(last, 10) < 1 * 60_000) return;
+    
+    // 20-minute site-wide cooldown
+    if (last && now - Number.parseInt(last, 10) < 20 * 60_000) return;
+    
     const id = window.setTimeout(() => {
       window.localStorage.setItem(settings.panel.key, String(now));
       setOpen(true);
       broadcast(true);
     }, settings.panel.openDelayMs);
+    
     return () => window.clearTimeout(id);
-  }, [stripped]);
+  }, []); // Empty array ensures it only runs once on mount, respecting the localStorage cooldown site-wide
 
   const close = useCallback(() => {
     setOpen(false);
@@ -86,14 +90,15 @@ export function FloatingPanel() {
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
     >
       <div className="relative flex w-full max-w-md flex-col items-center">
-        <div className="relative z-10 -mb-16 h-56 w-full shadow-2xl sm:-mb-20 sm:h-64">
+        {/* Added bg-white and object-contain to prevent cropping of portrait images */}
+        <div className="relative z-10 -mb-16 h-56 w-full bg-white shadow-2xl sm:-mb-20 sm:h-64">
           {!imgFailed ? (
             <Image
               src="/images/seif.png"
               alt="Seif"
               fill
               sizes="(max-width: 768px) 100vw, 448px"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain p-4"
               onError={() => setImgFailed(true)}
               priority
             />

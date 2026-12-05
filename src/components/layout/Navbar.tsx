@@ -80,7 +80,7 @@ export function Navbar() {
                     <Icon name="globe" className="h-5 w-5 text-dark" />
                   </button>
                   {langOpen && (
-                    <div className="absolute end-0 top-full z-50 mt-2 w-40 rounded-2xl border border-gray-200/50 bg-white/900 py-1 shadow-lg backdrop-blur-lg">
+                    <div className="absolute end-0 top-full z-50 mt-2 w-40 rounded-2xl border border-gray-200 bg-white py-1 shadow-lg backdrop-blur-lg">
                       {localeOptions.map((l) => (
                         <button key={l.code} type="button" onClick={() => switchLocale(l.code)}
                           className={cn("flex w-full items-center justify-between px-4 py-2.5 text-sm font-medium transition hover:bg-gray-100",
