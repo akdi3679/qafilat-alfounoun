@@ -35,16 +35,29 @@ export function ReservationSection() {
   return (
     <section className="bg-white">
       {/* Full-width image banner */}
-      <div className="relative h-[40vh] min-h-[300px] w-full overflow-hidden">
+      <div className="relative h-[40vh] min-h-[300px] w-full overflow-hidden bg-cream">
+        {/* Desktop only: soft blurred fill so the whole artwork stays visible */}
+        {!failed && (
+          <Image
+            src="/images/reservation-banner.png"
+            alt=""
+            fill
+            aria-hidden="true"
+            sizes="100vw"
+            className="hidden scale-110 object-cover opacity-70 blur-2xl md:block"
+          />
+        )}
+
         <Image
           src="/images/reservation-banner.png"
           alt={t("title")}
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-cover md:object-contain"
           onError={() => setFailed(true)}
           priority
         />
+
         {failed && (
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
             <Image
@@ -64,15 +77,12 @@ export function ReservationSection() {
         <ScrollReveal>
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-4xl font-black text-dark md:text-5xl">{t("title")}</h2>
-            <p className="max-w-2xl text-xl text-gray-600">
-              {t("aspiration")}
-            </p>
+            <p className="mx-auto max-w-2xl text-xl text-gray-600">{t("aspiration")}</p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
           <form onSubmit={submit} className="space-y-6">
-            {/* Service selection */}
             <div>
               <label htmlFor="res-service" className="mb-2 block text-sm font-medium text-gray-700">
                 {t("service")}
@@ -93,7 +103,6 @@ export function ReservationSection() {
               </select>
             </div>
 
-            {/* Name and Location */}
             <div className="flex flex-col gap-4 md:flex-row">
               <div className="flex-1">
                 <label htmlFor="res-name" className="mb-2 block text-sm font-medium text-gray-700">
@@ -132,15 +141,16 @@ export function ReservationSection() {
               </div>
             </div>
 
-            {/* Submit button */}
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-secondary px-10 py-5 text-lg font-bold text-white shadow-lg transition hover:bg-secondary/90 md:w-auto"
-            >
-              <Icon name="calendar" className="h-5 w-5" />
-              {t("button")}
-              <Icon name="chevronRight" className={cn("h-5 w-5", rtl && "rotate-180")} />
-            </button>
+            <div className="flex justify-center">
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-secondary px-10 py-5 text-lg font-bold text-white shadow-lg transition hover:bg-secondary/90 md:w-auto"
+              >
+                <Icon name="calendar" className="h-5 w-5" />
+                {t("button")}
+                <Icon name="chevronRight" className={cn("h-5 w-5", rtl && "rotate-180")} />
+              </button>
+            </div>
           </form>
         </ScrollReveal>
       </div>

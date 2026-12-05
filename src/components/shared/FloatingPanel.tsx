@@ -28,7 +28,6 @@ export function FloatingPanel() {
     if (stripped.startsWith("/reservation")) return;
     const last = window.localStorage.getItem(settings.panel.key);
     const now = Date.now();
-    // 1 minute cooldown for testing (change to 20 * 60_000 for 20 mins)
     if (last && now - Number.parseInt(last, 10) < 1 * 60_000) return;
     const id = window.setTimeout(() => {
       window.localStorage.setItem(settings.panel.key, String(now));
@@ -52,7 +51,6 @@ export function FloatingPanel() {
     return () => { document.removeEventListener("keydown", h); document.body.style.overflow = prev; };
   }, [open, close]);
 
-  // Initialize audio file
   useEffect(() => {
     audioRef.current = new Audio("/sounds/seif.mp3");
     return () => {
@@ -65,16 +63,13 @@ export function FloatingPanel() {
 
   const playClickSound = useCallback(() => {
     if (audioRef.current) {
-      audioRef.current.currentTime = 0; // Reset to start
-      audioRef.current.play().catch(() => {
-        // Ignore autoplay restrictions if user hasn't interacted yet
-      });
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().catch(() => {});
     }
   }, []);
 
   const handleCardClick = useCallback((e: React.MouseEvent) => {
-    // Don't play sound if clicking on buttons or links
-    if ((e.target as HTMLElement).closest('button, a')) return;
+    if ((e.target as HTMLElement).closest("button, a")) return;
     playClickSound();
   }, [playClickSound]);
 
@@ -90,39 +85,30 @@ export function FloatingPanel() {
       onClick={close}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
     >
-      <div className="relative flex w-full max-w-lg flex-col items-center">
-        
-        {/* 
-          Overflowing Image: 
-          - Takes ~40% of the visual height 
-          - Depasses the top edge by ~30% via negative margin
-          - Full width, no rounded corners ("free")
-        */}
-        <div className="relative w-full h-72 sm:h-80 -mb-20 sm:-mb-24 z-10 shadow-2xl">
+      <div className="relative flex w-full max-w-md flex-col items-center">
+        <div className="relative z-10 -mb-16 h-56 w-full shadow-2xl sm:-mb-20 sm:h-64">
           {!imgFailed ? (
             <Image
               src="/images/seif.png"
               alt="Seif"
               fill
-              sizes="(max-width: 768px) 100vw, 512px"
-              className="object-cover w-full h-full"
+              sizes="(max-width: 768px) 100vw, 448px"
+              className="h-full w-full object-cover"
               onError={() => setImgFailed(true)}
               priority
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary to-secondary">
-              <Icon name="user" className="h-20 w-20 text-white" />
+              <Icon name="user" className="h-16 w-16 text-white" />
             </div>
           )}
         </div>
 
-        {/* White Card Content */}
         <div
           onClick={handleCardClick}
-          className="relative w-full cursor-pointer bg-white px-8 pb-8 pt-24 sm:pt-28 shadow-2xl transition-transform hover:scale-[1.02] sm:rounded-3xl"
-          style={{ borderRadius: "0 0 30px 30px" }} // Top is flat to blend seamlessly with the image
+          className="relative w-full cursor-pointer bg-white px-6 pb-6 pt-20 shadow-2xl transition-transform hover:scale-[1.02] sm:pt-24"
+          style={{ borderRadius: "0 0 26px 26px" }}
         >
-          {/* Close button */}
           <button
             type="button"
             onClick={(e) => {
@@ -130,20 +116,15 @@ export function FloatingPanel() {
               close();
             }}
             aria-label={t("close")}
-            className="absolute end-4 top-4 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white text-dark shadow-md transition hover:bg-gray-100 hover:scale-110"
+            className="absolute end-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white text-dark shadow-md transition hover:scale-110 hover:bg-gray-100"
           >
             <Icon name="close" className="h-4 w-4" />
           </button>
 
-          {/* Text & CTA */}
-          <div className="flex flex-col items-center gap-5 text-center">
+          <div className="flex flex-col items-center gap-4 text-center">
             <div>
-              <h3 className="mb-3 text-2xl font-black text-dark sm:text-3xl">
-                {t("seif.title")}
-              </h3>
-              <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
-                {t("seif.desc")}
-              </p>
+              <h3 className="mb-2 text-xl font-black text-dark sm:text-2xl">{t("seif.title")}</h3>
+              <p className="text-sm leading-relaxed text-gray-600 sm:text-base">{t("seif.desc")}</p>
             </div>
 
             <Link
@@ -153,7 +134,7 @@ export function FloatingPanel() {
                 playClickSound();
                 close();
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-primary/90 hover:shadow-xl hover:scale-[1.02]"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:bg-primary/90 hover:shadow-xl sm:text-base"
             >
               {t("seif.cta")}
               <Icon name="arrowRight" className={rtl ? "h-5 w-5 rotate-180" : "h-5 w-5"} />

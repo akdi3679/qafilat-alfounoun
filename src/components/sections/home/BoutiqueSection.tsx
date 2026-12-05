@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -74,12 +74,25 @@ export function BoutiqueSection() {
   const { ref, index, count, canPrev, canNext, scrollTo, prev, next } = useCarousel();
   const rtl = locale === "ar";
 
+  const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setOverflowing(el.scrollWidth - el.clientWidth > 8);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+
   if (featuredProducts.length === 0) return null;
+
+  const showControls = count > 1 && overflowing;
 
   return (
     <section className="bg-cream py-20">
-       <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        {/* Header - stacks on mobile, side-by-side on desktop */}
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <ScrollReveal>
           <div className="mb-10 flex flex-col items-start gap-3 md:flex-row md:items-start md:justify-between">
             <div>
@@ -97,7 +110,6 @@ export function BoutiqueSection() {
         </ScrollReveal>
       </div>
 
-      {/* Full-width carousel with persistent margins */}
       <ScrollReveal delay={0.15}>
         <div className="relative">
           <div
@@ -119,7 +131,7 @@ export function BoutiqueSection() {
             ))}
           </div>
 
-          {count > 1 && (
+          {showControls && (
             <>
               <button
                 type="button"

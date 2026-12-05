@@ -9,7 +9,8 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { aboutHighlights, aboutQuadrantImages } from "@/data/about";
 import { brand, type Locale } from "@/data/brand";
 import { cn } from "@/lib/utils";
-
+import { aboutServiceCards } from "@/data/about";
+import { ServicesMarquee } from "@/components/about/ServicesMarquee";
 function QuadrantCell({ src, index }: { src: string; index: number }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -35,6 +36,7 @@ const centerEmojis = ["✨", "⭐", "❤️", "🎨", "🎮"];
 export function AboutSection() {
   const locale = useLocale() as Locale;
   const t = useTranslations("home.about");
+  const ta = useTranslations("aboutPage");
   const rtl = locale === "ar";
   const [currentEmoji, setCurrentEmoji] = useState(0);
   const [isCardTapped, setIsCardTapped] = useState(false);
@@ -100,7 +102,7 @@ export function AboutSection() {
         {/* Watermark "Qafila" uniquement */}
 <div
   className={cn(
-    "pointer-events-none absolute bottom-[-4] end-6 select-none text-4xl font-black leading-none text-gray-300 opacity-60 transition-all duration-500 md:text-4xl",
+    "pointer-events-none absolute bottom-[-4] end-6 select-none text-6xl font-black leading-none text-gray-300 opacity-60 transition-all duration-500 md:text-8xl",
     isCardTapped
       ? "blur-none text-gray-300 opacity-50"
       : "blur-md group-hover:blur-none group-hover:text-gray-300 group-hover:opacity-50"
@@ -132,45 +134,19 @@ export function AboutSection() {
 </section>
 
       {/* ── Section 3: Services (Auto-scroll + manual scroll marquee) ── */}
+          {/* ── Section 3: Nos Services (endless loop) ── */}
       <section className="bg-cream pb-20 pt-8">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <ScrollReveal>
             <div className="mb-8 text-center">
-              {/* Combined title and count */}
               <h3 className="text-4xl font-black text-dark md:text-5xl">
-                {t("servicesTitle", { count: aboutHighlights.length })}
+                {t("servicesTitle", { count: aboutServiceCards.length })}
               </h3>
             </div>
           </ScrollReveal>
 
           <ScrollReveal delay={0.1}>
-            <div className="relative">
-              {/* Fade edges */}
-              <div className="pointer-events-none absolute start-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-r from-cream to-transparent" />
-              <div className="pointer-events-none absolute end-0 top-0 bottom-0 z-10 w-16 bg-gradient-to-l from-cream to-transparent" />
-              
-              {/* Scrollable container that pauses animation on touch/hover */}
-              <div className="services-scroll overflow-x-auto snap-x snap-mandatory py-4">
-                <div className="marquee-track flex gap-4">
-                  {/* Triple the items for seamless infinite loop */}
-                  {[...aboutHighlights, ...aboutHighlights, ...aboutHighlights].map((h, i) => (
-                    <div
-                      key={`${h.id}-${i}`}
-                      className="snap-center flex-shrink-0 rounded-full border border-primary/20 bg-white px-6 py-4 shadow-sm transition-all hover:border-primary hover:shadow-md"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                          <Icon name={h.icon} className="h-5 w-5 text-primary" />
-                        </div>
-                        <span className="whitespace-nowrap text-base font-bold text-dark">
-                          {t(h.key)}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <ServicesMarquee />
           </ScrollReveal>
         </div>
       </section>

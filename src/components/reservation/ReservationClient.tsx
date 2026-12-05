@@ -26,6 +26,7 @@ export function ReservationClient() {
   const [fallbackFailed, setFallbackFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const schema = useMemo(
     () =>
@@ -136,38 +137,42 @@ export function ReservationClient() {
     <>
       {/* ── Banner: media is clipped, title overflows past the bottom edge ── */}
       <div className="relative z-30 w-full">
-        <div className="relative h-[46vh] min-h-[320px] w-full overflow-hidden">
-          {!bannerFailed ? (
+       <div className="relative h-[52vh] md:h-[72vh] min-h-[300px]  w-full overflow-hidden bg-cream">
+        {/* Desktop only: soft blurred fill so the whole artwork stays visible */}
+        {!failed && (
+          <Image
+            src="/images/reservation-banner.png"
+            alt=""
+            fill
+            aria-hidden="true"
+            sizes="100vw"
+            className="hidden scale-110 object-cover opacity-70 blur-2xl md:block"
+          />
+        )}
+
+        <Image
+          src="/images/reservation-banner.png"
+          alt={t("title")}
+          fill
+          sizes="100vw"
+          className="object-cover pt-12 md:object-contain"
+          onError={() => setFailed(true)}
+          priority
+        />
+
+        {failed && (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
             <Image
-              src="/images/reservation-banner.png"
-              alt={t("title")}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-              onError={() => setBannerFailed(true)}
+              src={panelMedia.image}
+              alt={panelMedia.alt[locale]}
+              width={200}
+              height={200}
+              className="object-contain opacity-80"
             />
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-cream to-secondary/25" />
-          )}
-
-          {bannerFailed && !fallbackFailed && (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Image
-                src={panelMedia.image}
-                alt={panelMedia.alt[locale]}
-                width={280}
-                height={280}
-                className="object-contain opacity-90"
-                onError={() => setFallbackFailed(true)}
-              />
-            </div>
-          )}
-
-          <div className="absolute inset-0 bg-gradient-to-t from-cream via-cream/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cream to-transparent" />
-        </div>
-
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+      </div>
         {/* title layer — sits outside the clipped media, crosses the edge, stays on top */}
         <div className="pointer-events-none absolute inset-x-0 -bottom-14 z-30 px-6 text-center sm:-bottom-16 sm:px-8">
           <div className="relative mx-auto max-w-3xl">

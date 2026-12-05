@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,6 +9,8 @@ import { tvCategories, tvItems, type TvCategoryId, type TvItem } from "@/data/tv
 import { packTvGrid } from "@/lib/tvGrid";
 import { brand, type Locale } from "@/data/brand";
 import { cn } from "@/lib/utils";
+
+const WALL_ID = "tv-wall-scroller";
 
 function TvThumb({ item, title }: { item: TvItem; title: string }) {
   const [failed, setFailed] = useState(false);
@@ -27,6 +29,124 @@ function TvThumb({ item, title }: { item: TvItem; title: string }) {
   );
 }
 
+/* Short, solid-violet scroll rail — draggable, keyboard accessible */
+function WallRail({
+  scrollerRef,
+  refreshKey,
+}: {
+  scrollerRef: React.RefObject<HTMLDivElement | null>;
+  refreshKey: string;
+}) {
+  const locale = useLocale() as Locale;
+  const rtl = locale === "ar";
+  const railRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const [m, setM] = useState({ size: 1, pos: 0, active: false });
+
+  const measure = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const size = el.scrollWidth > 0 ? Math.min(1, el.clientWidth / el.scrollWidth) : 1;
+    const pos = max > 0 ? Math.min(1, Math.abs(el.scrollLeft) / max) : 0;
+    setM({ size, pos, active: max > 8 });
+  }, [scrollerRef]);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    el.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", measure);
+    };
+  }, [scrollerRef, measure, refreshKey]);
+
+  const seek = useCallback(
+    (clientX: number) => {
+      const el = scrollerRef.current;
+      const rail = railRef.current;
+      if (!el || !rail) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const rect = rail.getBoundingClientRect();
+      let p = (clientX - rect.left) / rect.width;
+      if (rtl) p = 1 - p;
+      const size = Math.min(1, el.clientWidth / el.scrollWidth);
+      const start = Math.min(Math.max(p - size / 2, 0), 1 - size);
+      const ratio = 1 - size > 0 ? start / (1 - size) : 0;
+      el.scrollLeft = ratio * max * (rtl ? -1 : 1);
+    },
+    [scrollerRef, rtl]
+  );
+
+  const nudge = useCallback(
+    (dir: -1 | 1) => {
+      const el = scrollerRef.current;
+      if (!el) return;
+      el.scrollBy({ left: dir * el.clientWidth * 0.25 * (rtl ? -1 : 1), behavior: "smooth" });
+    },
+    [scrollerRef, rtl]
+  );
+
+  if (!m.active) return null;
+
+  return (
+    <div className="mt-4 flex justify-center px-6 sm:px-10 md:px-16">
+      <div
+        ref={railRef}
+        role="scrollbar"
+        aria-controls={WALL_ID}
+        aria-orientation="horizontal"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(m.pos * 100)}
+        tabIndex={0}
+        onPointerDown={(e) => {
+          dragging.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          seek(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (dragging.current) seek(e.clientX);
+        }}
+        onPointerUp={(e) => {
+          dragging.current = false;
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }}
+        onPointerCancel={() => {
+          dragging.current = false;
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); nudge(1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-1); }
+          if (e.key === "Home") { e.preventDefault(); const el = scrollerRef.current; if (el) el.scrollLeft = 0; }
+          if (e.key === "End") {
+            e.preventDefault();
+            const el = scrollerRef.current;
+            if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) * (rtl ? -1 : 1);
+          }
+        }}
+        className="relative h-1.5 w-36 cursor-pointer touch-none rounded-full bg-primary/15 outline-none transition-colors hover:bg-primary/25 focus-visible:ring-2 focus-visible:ring-primary/40 sm:w-44"
+      >
+              <span
+          className={cn(
+            "pointer-events-none absolute inset-y-0 rounded-full from-primary to-secondary",
+            rtl ? "bg-gradient-to-l" : "bg-gradient-to-r"
+          )}
+          style={{
+            width: `${m.size * 100}%`,
+            insetInlineStart: `${m.pos * (1 - m.size) * 100}%`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export function TvSection() {
   const locale = useLocale() as Locale;
   const t = useTranslations("home.tv");
@@ -42,17 +162,7 @@ export function TvSection() {
     [category]
   );
 
-  // colsPerView matches the CSS: 4 / 6 / 8 at the three breakpoints
-  const colsPerView =
-    typeof window !== "undefined"
-      ? window.innerWidth < 640
-        ? 4
-        : window.innerWidth < 1024
-        ? 6
-        : 8
-      : 4;
-
-const { placements } = useMemo(() => packTvGrid(items), [items]);
+  const { placements } = useMemo(() => packTvGrid(items), [items]);
   const active = openIndex !== null ? items[openIndex] : null;
   const rtl = locale === "ar";
 
@@ -138,7 +248,7 @@ const { placements } = useMemo(() => packTvGrid(items), [items]);
           </div>
         </div>
 
-        <div ref={scrollRef} className="tv-brick-grid px-6 sm:px-10 md:px-16">
+        <div id={WALL_ID} ref={scrollRef} className="tv-wall px-6 sm:px-10 md:px-16">
           {items.map((item, i) => {
             const p = placements.get(item.id);
             if (!p) return null;
@@ -171,6 +281,8 @@ const { placements } = useMemo(() => packTvGrid(items), [items]);
             );
           })}
         </div>
+
+        <WallRail scrollerRef={scrollRef} refreshKey={`${category}-${items.length}`} />
 
         <div className="mt-8 text-center md:hidden">
           <Link href={`/${locale}/tv`} className="font-bold text-primary hover:underline">
