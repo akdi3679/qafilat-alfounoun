@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 const AUTO_MS = 5000;
 
+
 function EventCard({ event, locale }: { event: EventItem; locale: Locale }) {
   const t = useTranslations("home.events");
   const [failed, setFailed] = useState(false);
@@ -52,12 +53,14 @@ function EventCard({ event, locale }: { event: EventItem; locale: Locale }) {
         <h3 className="mb-2 text-xl font-black text-white drop-shadow-lg sm:mb-3 sm:text-2xl md:text-4xl lg:text-5xl">
           {t(event.titleKey)}
         </h3>
+        
+        {/* Added dir="ltr" to keep icon + text alignment clean in both languages */}
         <div className="flex flex-wrap items-center gap-3 text-xs text-white/90 sm:gap-4 sm:text-sm md:text-base">
-          <span className="flex items-center gap-1.5 sm:gap-2">
+          <span className="flex items-center gap-1.5 sm:gap-2" dir="ltr">
             <Icon name="calendar" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             {date}
           </span>
-          <span className="flex items-center gap-1.5 sm:gap-2">
+          <span className="flex items-center gap-1.5 sm:gap-2" dir="ltr">
             <Icon name="pin" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             {t(event.locationKey)}
           </span>
@@ -66,6 +69,7 @@ function EventCard({ event, locale }: { event: EventItem; locale: Locale }) {
     </article>
   );
 }
+
 
 export function EventsSection() {
   const locale = useLocale() as Locale;
