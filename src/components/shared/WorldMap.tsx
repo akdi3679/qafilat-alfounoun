@@ -43,7 +43,13 @@ export function WorldMap() {
         <ZoomableGroup
           center={position.coordinates}
           zoom={position.zoom}
-          onMoveEnd={({ coordinates, zoom }) => setPosition({ coordinates: coordinates as [number, number], zoom })}
+          // FIX: Provide fallback for zoom in case it's undefined
+          onMoveEnd={({ coordinates, zoom }) => 
+            setPosition({ 
+              coordinates: coordinates as [number, number], 
+              zoom: zoom ?? position.zoom 
+            })
+          }
           minZoom={1}
           maxZoom={10}
         >
