@@ -18,16 +18,16 @@ const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
 const PRIMARY = "#9f3fff";
 const SECONDARY = "#FFB23F";
 
-// ... imports ...
-
 export function WorldMap() {
   const locale = useLocale() as Locale;
   const t = useTranslations("home.map");
   const [activePlace, setActivePlace] = useState<VisitedPlace | null>(null);
   
-  // Fix: explicitly cast coordinates to [number, number]
+  // Force the type to be strictly [number, number]
+  const initialCoords: [number, number] = (mapConfig.hq.coords as [number, number]) || [10.45, 32.93];
+  
   const [position, setPosition] = useState<{ coordinates: [number, number]; zoom: number }>({
-    coordinates: mapConfig.hq.coords as [number, number],
+    coordinates: initialCoords,
     zoom: 1,
   });
 
@@ -43,7 +43,7 @@ export function WorldMap() {
         <ZoomableGroup
           center={position.coordinates}
           zoom={position.zoom}
-          onMoveEnd={({ coordinates, zoom }) => setPosition({ coordinates, zoom })}
+          onMoveEnd={({ coordinates, zoom }) => setPosition({ coordinates: coordinates as [number, number], zoom })}
           minZoom={1}
           maxZoom={10}
         >
@@ -56,7 +56,6 @@ export function WorldMap() {
                   fill="#ffffff"
                   stroke="#cbd5e1"
                   strokeWidth={0.8}
-                  // Fix: cast the entire style object to 'any' to satisfy react-simple-maps
                   style={
                     {
                       default: { outline: "none" },
@@ -72,7 +71,7 @@ export function WorldMap() {
           {visitedPlaces.map((place) => (
             <Marker
               key={place.id}
-              coordinates={place.coords as [number, number]} // Fix: explicit cast
+              coordinates={place.coords as [number, number]}
               onClick={() => setActivePlace(place)}
               style={{ outline: "none", cursor: "pointer" } as any}
             >
@@ -85,7 +84,7 @@ export function WorldMap() {
 
           <Marker
             key="hq"
-            coordinates={hq.coords as [number, number]} // Fix: explicit cast
+            coordinates={hq.coords as [number, number]}
             onClick={() => setActivePlace(hq)}
             style={{ outline: "none", cursor: "pointer" } as any}
           >
@@ -98,7 +97,6 @@ export function WorldMap() {
         </ZoomableGroup>
       </ComposableMap>
 
-      {/* Info Panel */}
       {activePlace && (
         <div className="absolute bottom-4 left-4 z-20 max-w-[240px] rounded-2xl border border-gray-100 bg-white p-4 shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="flex items-start justify-between gap-3">
@@ -127,7 +125,6 @@ export function WorldMap() {
         </div>
       )}
 
-      {/* Zoom controls */}
       <div className="absolute right-4 top-4 z-10 flex flex-col gap-2">
         <button
           onClick={() => setPosition((p) => ({ ...p, zoom: Math.min(p.zoom + 1, 10) }))}
