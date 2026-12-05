@@ -196,10 +196,7 @@ export function EventsSection() {
           </div>
 
           {count > 1 && (
-            <div
-              dir="ltr"
-              className="absolute bottom-4 right-4 z-20 flex flex-col items-center gap-3 sm:bottom-6 sm:right-6"
-            >
+            <div className="absolute end-4 bottom-4 z-20 flex flex-col items-center gap-3 sm:end-6 sm:bottom-6">
               <div className="flex flex-col gap-2">
                 <button
                   type="button"
@@ -208,7 +205,7 @@ export function EventsSection() {
                   aria-label={tc("prev")}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 disabled:opacity-30 sm:h-11 sm:w-11"
                 >
-                  <Icon name="chevronLeft" className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <Icon name="chevronLeft" className={cn("h-5 w-5 sm:h-6 sm:w-6", rtl && "rotate-180")} />
                 </button>
                 <button
                   type="button"
@@ -217,7 +214,7 @@ export function EventsSection() {
                   aria-label={tc("next")}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 disabled:opacity-30 sm:h-11 sm:w-11"
                 >
-                  <Icon name="chevronRight" className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <Icon name="chevronRight" className={cn("h-5 w-5 sm:h-6 sm:w-6", rtl && "rotate-180")} />
                 </button>
               </div>
 
@@ -241,8 +238,7 @@ export function EventsSection() {
                 ))}
               </div>
             </div>
-          )}
-        </div>
+          )}        </div>
       </ScrollReveal>
     </section>
   );
