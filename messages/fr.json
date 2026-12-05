@@ -1,0 +1,562 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "about": "À propos",
+    "reservation": "Réservation",
+    "tv": "TV",
+    "boutique": "Boutique",
+    "contact": "Contact",
+    "cart": "Panier",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "languageFr": "Français",
+    "languageAr": "العربية",
+    "switchLang": "Changer la langue",
+    "mainNav": "Navigation principale",
+    "bottomNav": "Navigation rapide"
+  },
+  "footer": {
+    "explore": "Découvrir",
+    "act": "Participer",
+    "legal": "Informations légales",
+    "contactTitle": "Contact",
+    "followUs": "Suivez-nous",
+    "home": "Accueil",
+    "about": "À propos",
+    "reservation": "Réservation",
+    "tv": "TV",
+    "boutique": "Boutique",
+    "contact": "Contact",
+    "terms": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "cookies": "Cookies",
+    "cgv": "Conditions générales de vente",
+    "copyright": "© {year} قافلة الفنون. Tous droits réservés.",
+    "newsletter": {
+      "title": "Restez informé",
+      "subtitle": "Recevez nos actualités et offres spéciales.",
+      "emailPlaceholder": "votre@email.com",
+      "phonePlaceholder": "Votre numéro de téléphone",
+      "subscribe": "S'abonner",
+      "subscribing": "Envoi...",
+      "success": "Merci ! Vous êtes inscrit.",
+      "error": "Erreur, veuillez réessayer.",
+      "addPhone": "Ajouter téléphone",
+      "removePhone": "Retirer téléphone",
+      "invalidEmail": "Adresse email invalide",
+      "invalidPhone": "Numéro de téléphone invalide",
+      "contactRequired": "Veuillez entrer un email ou un téléphone",
+      "rateLimit": "Trop de demandes. Réessayez plus tard."
+    }
+  },
+  "cookieConsent": {
+    "message": "Nous utilisons des cookies pour améliorer votre expérience.",
+    "accept": "Accepter",
+    "refuse": "Refuser",
+    "cookie_consent": "Témoins de connexion"
+  },
+  "panel": {
+    "title": "قافلة الفنون",
+    "encouragement": "Une aventure mémorable commence ici",
+    "close": "Fermer",
+    "next": "Suivant",
+    "prev": "Précédent",
+    "goToSlide": "Aller à {label}",
+    "slideText": "Annonce",
+    "slideBooking": "Réservation",
+    "slideEvent": "Prochain événement",
+    "slideProduct": "Boutique",
+    "announcement": {
+      "title": "Inscriptions ouvertes !",
+      "body": "Les ateliers de la caravane des arts sont ouverts à Tataouine et ses environs. Places limitées par groupe.",
+      "cta": "En savoir plus"
+    },
+    "booking": {
+      "selectService": "Choisir une activité",
+      "name": "Votre nom",
+      "namePlaceholder": "Seif Daghari",
+      "location": "Adresse",
+      "locationPlaceholder": "Tataouine, Tunisie",
+      "submit": "Réserver"
+    },
+    "event": { "label": "À ne pas manquer", "cta": "Réserver ma place" },
+    "product": { "label": "Produit vedette", "cta": "Voir la boutique", "discount": "-{value}%" },
+    "seif": {
+      "title": "Salut les petits amis ! 👋",
+      "desc": "Je suis Seif, et avec ma caravane, on va vivre des moments magiques ensemble ! Chers parents, n'hésitez pas à réserver votre place pour que l'aventure de vos enfants commence.",
+      "cta": "Réserver notre aventure"
+    }
+  },
+  "common": {
+    "skipToContent": "Aller au contenu principal",
+    "loading": "Chargement...",
+    "close": "Fermer",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "goTo": "Aller à {n}"
+  },
+  "home": {
+    "heroTitle": "قافلة الفنون",
+    "heroLead": "L'art qui voyage vers les enfants du sud tunisien.",
+    "heroCta": "Réserver une activité",
+    "heroSecondary": "Découvrir la caravane",
+    "hero": {
+      "slides": {
+        "caravane": {
+          "title": "La caravane des arts arrive à Tataouine",
+          "subtitle": "Théâtre, marionnettes et ateliers gratuits pour les enfants du sud.",
+          "cta": "Réserver une activité"
+        },
+        "ateliers": {
+          "title": "Des ateliers qui réveillent la créativité",
+          "subtitle": "Peinture, masque, marionnette : chaque enfant repart avec son œuvre.",
+          "cta": "Voir nos moments"
+        },
+        "boutique": {
+          "title": "Prolonger la magie à la maison",
+          "subtitle": "Kits créatifs et marionnettes fabriqués avec la caravane.",
+          "cta": "Découvrir la boutique"
+        }
+      },
+      "fallback": {
+        "prefix": "Explorez un monde de",
+        "suffix": "après l'école",
+        "lead": "Participer à des activités artistiques après l'école développe la confiance, l'imaginaire et le plaisir d'apprendre.",
+        "explore": "Explorer"
+      },
+      "bookNow": "Réserver",
+      "contactUs": "Contact"
+    },
+    "events": {
+      "title": "Nos événements",
+      "subtitle": "La caravane se déplace toute l'année dans le sud tunisien.",
+      "upcoming": "À venir",
+      "previous": "Événements passés",
+      "viewAll": "Voir tout",
+      "empty": {
+        "title": "Aucun événement pour le moment",
+        "desc": "La prochaine date sera annoncée ici. Écrivez-nous pour accueillir la caravane dans votre ville."
+      },
+      "items": {
+        "e1": { "title": "Caravane des arts — place centrale", "location": "Tataouine centre" },
+        "e2": { "title": "Atelier peinture et masques", "location": "Ghomrassen" },
+        "e3": { "title": "Spectacle de marionnettes", "location": "Remada" }
+      }
+    },
+    "about": {
+      "title": "Regardez les enfants s'épanouir en s'amusant",
+      "description": "Du théâtre à la peinture, du conte à la marionnette, la caravane des arts aide les enfants à prendre confiance, à se faire des amis et à découvrir de nouvelles passions.",
+      "learnMore": "En savoir plus",
+      "badgeLabel": "Notre Mission",
+      "goalTitle": "Notre mission",
+      "summary": "Notre objectif est d'offrir des activités créatives, éducatives et ludiques qui éveillent l'imagination et renforcent les liens familiaux dans un environnement sûr et bienveillant.",
+      "servicesTitle": "Découvrez nos {count} services",
+      "highlights": {
+        "creative": "Ateliers Créatifs",
+        "events": "Événements",
+        "workshops": "Workshops"
+      }
+    },
+    "reservation": {
+      "title": "Réservez votre activité",
+      "aspiration": "Offrez à votre enfant une aventure inoubliable.",
+      "service": "Activité",
+      "selectService": "Choisir une activité",
+      "name": "Votre nom",
+      "namePlaceholder": "Seif Daghari",
+      "location": "Adresse",
+      "locationPlaceholder": "Tataouine, Tunisie",
+      "button": "Continuer",
+      "email": "Email",
+      "emailPlaceholder": "Votre email",
+      "phone": "Téléphone",
+      "phonePlaceholder": "Votre numéro de téléphone",
+      "date": "Date",
+      "time": "Heure",
+      "participants": "Nombre de participants",
+      "participantsPlaceholder": "Combien de personnes ?",
+      "notes": "Notes supplémentaires",
+      "notesPlaceholder": "Demandes spéciales, allergies, etc."
+    },
+    "tv": {
+      "title": "Nos moments en images",
+      "subtitle": "Vidéos et photos des ateliers, spectacles et anniversaires.",
+      "viewAll": "Tout voir",
+      "play": "Lire la vidéo",
+      "categories": { "all": "Tout", "birthday": "Anniversaires", "events": "Événements", "workshops": "Ateliers" },
+      "items": {
+        "t1": "Anniversaire animé par la caravane",
+        "t2": "Atelier peinture en plein air",
+        "t3": "Spectacle de rue à Tataouine",
+        "t4": "Maquillage et déguisements",
+        "t5": "Le public du spectacle",
+        "t6": "Fabrication de marionnettes",
+        "t7": "Gâteau d'anniversaire",
+        "t8": "Spectacle de danse",
+        "t9": "Atelier argile",
+        "t10": "Jeux de ballons",
+        "t11": "Étape à Ghomrassen",
+        "t12": "Masques en papier"
+      }
+    },
+    "boutique": {
+      "title": "Produits en vedette",
+      "subtitle": "De quoi continuer à créer à la maison.",
+      "viewAll": "Voir tout",
+      "limited": "Limité",
+      "discount": "-{value}%",
+      "items": {
+        "p1": "Kit de peinture pour enfants",
+        "p2": "Marionnette en tissu",
+        "p3": "Carnet de croquis",
+        "p4": "Kit de masques en papier"
+      }
+    },
+    "game": {
+      "title": "Espace jeux",
+      "subtitle": "Retrouve les paires d'images. Entraîne ta mémoire en t'amusant !",
+      "start": "Jouer",
+      "restart": "Rejouer",
+      "moves": "Coups : {count}",
+      "matches": "Paires : {done}/{total}",
+      "best": "Record : {count} coups",
+      "won": "Bravo ! Toutes les paires trouvées en {count} coups.",
+      "sound": "Son",
+      "soundOn": "Activer le son",
+      "soundOff": "Couper le son",
+      "hiddenCard": "Carte cachée numéro {n}",
+      "revealedCard": "Carte {n} : {name}",
+      "cards": {
+        "star": "étoile", "sparkles": "étincelles", "cookie": "biscuit", "gamepad": "manette",
+        "play": "lecture", "globe": "globe", "bag": "sac", "tv": "télévision"
+      },
+      "difficulty": "Difficulté",
+      "levels": { "easy": "Facile", "normal": "Normal", "hard": "Difficile" },
+      "time": "Temps : {value}",
+      "newBest": "Nouveau record !",
+      "flipHint": "Retourne deux cartes pour trouver une paire."
+    },
+    "map": {
+      "title": "Où nous trouver",
+      "subtitle": "La caravane se déplace dans tout le sud tunisien.",
+      "coverage": "Villes couvertes",
+      "openMap": "Ouvrir dans Google Maps",
+      "ourLocation": "Notre emplacement",
+      "loading": "Chargement de la carte...",
+      "cities": {
+        "tataouine": "Tataouine", "ghomrassen": "Ghomrassen", "remada": "Remada",
+        "birLahmar": "Bir Lahmar", "smar": "Smâr", "dehiba": "Dehiba"
+      },
+      "loadMap": "Afficher la carte",
+      "facade": "Carte interactive Google Maps"
+    },
+    "reviews": {
+      "title": "Ce que disent les parents",
+      "subtitle": "Leurs retours après un atelier ou un spectacle.",
+      "source": "Avis vérifiés",
+      "roles": { "parent": "Parent", "school": "École partenaire", "director": "Directeur culturel" },
+      "quotes": {
+        "r1": "Ma fille attendait la caravane chaque semaine. Elle est revenue plus confiante et pleine d'idées.",
+        "r2": "Un atelier organisé, calme et joyeux. Les élèves en parlent encore des mois après.",
+        "r3": "Une équipe à l'écoute, ponctuelle, et un vrai respect des enfants. Nous avons réservé à nouveau."
+      },
+      "rating": "Note {value} sur 5"
+    },
+    "contact": {
+      "title": "Contactez-nous",
+      "subtitle": "Une question ? Notre équipe est là pour vous répondre.",
+      "form": {
+        "name": "Nom",
+        "namePlaceholder": "Votre nom",
+        "email": "Email",
+        "emailPlaceholder": "Votre email",
+        "phone": "Téléphone",
+        "phonePlaceholder": "Votre numéro de téléphone",
+        "subject": "Sujet",
+        "subjectPlaceholder": "Choisissez un sujet",
+        "customSubject": "Votre sujet",
+        "customSubjectPlaceholder": "Précisez votre sujet",
+        "message": "Message",
+        "messagePlaceholder": "Votre message",
+        "submit": "Envoyer",
+        "sending": "Envoi...",
+        "success": "Message envoyé !",
+        "error": "Erreur, veuillez réessayer.",
+        "subjectRequired": "Veuillez choisir un sujet",
+        "customSubjectRequired": "Veuillez préciser votre sujet",
+        "noSubject": "Sans titre",
+        "errors": {
+          "nameMin": "Nom requis (min. 2 caractères)",
+          "emailInvalid": "Email invalide",
+          "phoneInvalid": "Numéro de téléphone invalide",
+          "messageMin": "Message trop court (min. 10 caractères)",
+          "contactMethod": "Veuillez fournir un email ou un téléphone"
+        }
+      },
+      "info": {
+        "title": "Coordonnées",
+        "phoneLabel": "Téléphone",
+        "emailLabel": "Email",
+        "addressLabel": "Adresse",
+        "followUs": "Suivez-nous",
+        "mapTitle": "Notre localisation",
+        "mapFacade": "Afficher la carte interactive",
+        "loadMap": "Afficher la carte"
+      },
+      "subjects": {
+        "booking": "Réservation", "workshop": "Atelier", "partnership": "Partenariat",
+        "press": "Presse", "other": "Autre"
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "subtitle": "Tout ce que les parents nous demandent avant de réserver.",
+      "items": {
+        "q1": { "q": "À partir de quel âge ?", "a": "Nos ateliers accueillent les enfants de 4 à 14 ans, par groupes d'âge adaptés." },
+        "q2": { "q": "Faut-il apporter du matériel ?", "a": "Non, la caravane apporte tout le matériel créatif et les costumes." },
+        "q3": { "q": "Vous déplacez-vous dans notre ville ?", "a": "Oui, nous couvrons Tataouine, Ghomrassen, Remada, Bir Lahmar, Smâr et Dehiba. Écrivez-nous pour une nouvelle date." },
+        "q4": { "q": "Combien de temps dure une activité ?", "a": "Un atelier dure environ 1 h 30, un spectacle entre 45 et 60 minutes." },
+        "q5": { "q": "Peut-on réserver pour un anniversaire ?", "a": "Oui, nous proposons une formule anniversaire avec animation, maquillage et mini-spectacle." },
+        "q6": { "q": "Comment se passe le paiement ?", "a": "La réservation se fait en ligne, le règlement se fait sur place ou par virement selon la formule." }
+      }
+    },
+    "cta": {
+      "title": "Prêt à commencer ?",
+      "subtitle": "Faites venir la caravane des arts dans votre ville, votre école ou votre événement.",
+      "bookNow": "Réserver maintenant",
+      "contactUs": "Nous contacter"
+    }
+  },
+  "aboutPage": {
+    "eyebrow": "Notre histoire",
+    "title": "Qui sommes-nous ?",
+    "subtitle": "Une caravane d'arts qui sillonne le sud tunisien pour éveiller la créativité des enfants.",
+    "story": {
+      "origin": { "title": "Le point de départ", "body": "Tout a commencé à Tataouine avec une idée simple : apporter l'art là où il n'y en a pas. Une caravane, quelques caisses de peinture, et beaucoup d'envie." },
+      "caravan": { "title": "La caravane en route", "body": "De Ghomrassen à Remada, nous installons nos ateliers dans les cours d'école, les places de village et les maisons de jeunes. Chaque étape est une nouvelle rencontre." },
+      "today": { "title": "Aujourd'hui", "body": "Six villes couvertes, des centaines d'enfants accueillis, et une équipe qui grandit avec chaque saison. La caravane continue." }
+    },
+    "servicesTitle": "Nos services",
+    "servicesSubtitle": "Six formats pensés pour les enfants du sud, adaptables à votre lieu et à votre budget.",
+    "services": {
+      "workshops": {
+        "title": "Ateliers créatifs",
+        "text": "Peinture, argile, collage et fresque collective. On repart avec une œuvre, pas avec un souvenir vague.",
+        "b1": "Groupes de 8 à 20 enfants",
+        "b2": "Matériel non toxique fourni",
+        "b3": "Durée 1 h 30 à 3 h"
+      },
+      "birthday": {
+        "title": "Anniversaires",
+        "text": "Une fête complète à domicile : animation, maquillage, jeux et moment gâteau orchestré.",
+        "b1": "Formule 2 h ou 3 h",
+        "b2": "Décor et sonorisation légers",
+        "b3": "Un animateur dédié"
+      },
+      "shows": {
+        "title": "Spectacles & marionnettes",
+        "text": "Marionnettes géantes, contes du sud et percussions. Une scène montée en moins d'une heure.",
+        "b1": "Répétition sur place",
+        "b2": "Texte français et arabe",
+        "b3": "Public jusqu'à 300 personnes"
+      },
+      "faces": {
+        "title": "Maquillage & déguisements",
+        "text": "Stand de maquillage hypoallergénique et malle de costumes pour transformer la cour en carnaval.",
+        "b1": "Couleurs certifiées peau",
+        "b2": "Plus de 40 motifs",
+        "b3": "Malle de déguisements"
+      },
+      "games": {
+        "title": "Jeux & animations",
+        "text": "Relais, chasse au trésor, jeux coopératifs : de l'énergie canalisée et personne sur le banc.",
+        "b1": "Jeux sans élimination",
+        "b2": "Adapté 4 – 12 ans",
+        "b3": "Espace extérieur ou salle"
+      },
+      "school": {
+        "title": "Interventions scolaires",
+        "text": "Cycle d'ateliers sur plusieurs séances, avec exposition finale dans l'établissement.",
+        "b1": "Cycle de 4 à 8 séances",
+        "b2": "Coordination avec l'équipe",
+        "b3": "Exposition des travaux"
+      }
+    },
+    "valuesTitle": "Ce qui nous guide",
+    "values": {
+      "joy": { "title": "La joie d'abord", "text": "Chaque activité commence par le plaisir. Le reste suit naturellement." },
+      "create": { "title": "Créer ensemble", "text": "Peinture, marionnettes, masques : on fabrique, on salit les mains, on est fier." },
+      "play": { "title": "Le jeu comme langage", "text": "Le jeu n'est pas une pause dans l'apprentissage, c'est sa méthode." },
+      "care": { "title": "Un cadre sûr", "text": "Encadrement bienveillant, groupes adaptés à l'âge, matériel non toxique." }
+    },
+    "journeyTitle": "Notre parcours",
+    "milestones": {
+      "m1": { "title": "Première caravane", "text": "Un premier atelier de peinture sur la place de Tataouine." },
+      "m2": { "title": "Six villes", "text": "Le programme s'étend à Ghomrassen, Remada, Bir Lahmar, Smâr et Dehiba." },
+      "m3": { "title": "La caravane digitale", "text": "Réservation en ligne, boutique d'ateliers et chaîne TV pour garder le lien." }
+    },
+    "ctaTitle": "Envie de faire venir la caravane ?",
+    "ctaText": "Anniversaire, événement d'école ou fête de quartier — dites-nous où et quand.",
+    "ctaButton": "Réserver une date"
+  },
+  "contactPage": {
+    "eyebrow": "Parlons-en",
+    "title": "Contact",
+    "subtitle": "Une question, un projet, une envie ? Écrivez-nous ou appelez-nous.",
+    "hoursTitle": "Horaires d'ouverture",
+    "closed": "Fermé",
+    "hoursNote": "Les ateliers en extérieur peuvent varier selon la météo — contactez-nous pour confirmer.",
+    "days": {
+      "mon": "Lundi", "tue": "Mardi", "wed": "Mercredi", "thu": "Jeudi",
+      "fri": "Vendredi", "sat": "Samedi", "sun": "Dimanche"
+    }
+  },
+  "tvPage": {
+    "eyebrow": "Qafilat TV",
+    "title": "Nos moments en images",
+    "subtitle": "Ateliers, spectacles et anniversaires — revivez la caravane.",
+    "empty": "Aucun média dans cette catégorie pour le moment.",
+    "titleCount": "{count, plural, one {# média} other {# médias}}",
+    "slidePrev": "Média précédent",
+    "slideNext": "Média suivant",
+    "goToSlide": "Aller au média {n}",
+    "pauseSlideshow": "Mettre le diaporama en pause",
+    "playSlideshow": "Reprendre le diaporama",
+    "close": "Fermer",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "categories": { "all": "Tout", "birthday": "Anniversaires", "events": "Événements", "workshops": "Ateliers" },
+    "items": {
+      "t1": "Anniversaire à Tataouine",
+      "t2": "Atelier peinture",
+      "t3": "Spectacle de rue",
+      "t4": "Maquillage enfant",
+      "t5": "Le public en fête",
+      "t6": "Marionnettes",
+      "t7": "Gâteau d'anniversaire",
+      "t8": "Spectacle de danse",
+      "t9": "Atelier argile",
+      "t10": "Jeux de ballons",
+      "t11": "Étape à Ghomrassen",
+      "t12": "Masques en papier"
+    }
+  },
+  "boutique": {
+    "eyebrow": "La boutique",
+    "title": "Ateliers à emporter",
+    "subtitle": "Kits, marionnettes et carnets pour continuer la caravane à la maison.",
+    "searchPlaceholder": "Rechercher un article…",
+    "noProducts": "Aucun article ne correspond à votre recherche.",
+    "loadMore": "Voir plus",
+    "limited": "Limité",
+    "soldOut": "Épuisé",
+    "addToCart": "Ajouter au panier",
+    "backToStore": "Retour à la boutique",
+    "related": "Vous aimerez aussi",
+    "stock": "{count, plural, =0 {Rupture de stock} one {# en stock} other {# en stock}}",
+    "discount": "-{value}%",
+    "prevImage": "Image précédente",
+    "nextImage": "Image suivante",
+    "categories": { "all": "Tout", "kits": "Kits créatifs", "puppets": "Marionnettes", "books": "Livres & carnets", "masks": "Masques" },
+    "sort": { "newest": "Nouveautés", "priceAsc": "Prix croissant", "priceDesc": "Prix décroissant", "nameAsc": "Nom A→Z" },
+    "items": {
+      "p1": "Kit peinture enfant", "p2": "Marionnette en tissu", "p3": "Carnet de croquis",
+      "p4": "Kit masques en papier", "p5": "Kit argile couleur", "p6": "Marionnette chaussette",
+      "p7": "Contes du Sud", "p8": "Masques animaux"
+    },
+    "descriptions": {
+      "p1": "Tout le nécessaire pour peindre : gouache non toxique, pinceaux souples, papier épais et un guide d'ateliers illustré.",
+      "p2": "Marionnette cousue main en coton, taille enfant, lavable. Livrée avec trois mini-scénarios.",
+      "p3": "Carnet 120 pages, papier 160 g, reliure à plat pour dessiner sans gêne.",
+      "p4": "Douze masques à découper et décorer, élastiques inclus. Dès 5 ans.",
+      "p5": "Argile autodurcissante en six couleurs, outils de modelage et idées de projets.",
+      "p6": "Chaussettes-marionnettes à personnaliser : yeux, laine, feutres textile.",
+      "p7": "Recueil illustré de contes du sud tunisien, texte français et arabe.",
+      "p8": "Masques animaux en carton recyclé, à peindre puis à porter."
+    },
+    "cart": {
+      "title": "Votre panier",
+      "open": "Ouvrir le panier",
+      "openCount": "Ouvrir le panier, {count} article(s)",
+      "close": "Fermer",
+      "empty": "Votre panier est vide.",
+      "added": "Ajouté au panier",
+      "remove": "Retirer",
+      "total": "Total",
+      "namePlaceholder": "Votre nom",
+      "phonePlaceholder": "Votre téléphone",
+      "cityPlaceholder": "Votre ville",
+      "checkout": "Envoyer la demande",
+      "sending": "Envoi…",
+      "note": "Pas de paiement en ligne : nous vous rappelons pour confirmer.",
+      "successTitle": "Demande envoyée !",
+      "successText": "Nous vous contactons très vite pour confirmer.",
+      "done": "Fermer",
+      "error": "Erreur, veuillez réessayer."
+    }
+  },
+  "reservationPage": {
+    "eyebrow": "Réservation",
+    "title": "Réservez la caravane",
+    "subtitle": "Un seul formulaire. Seif vous rappelle pour fixer ensemble le créneau exact.",
+    "submit": "Envoyer ma demande",
+    "sending": "Envoi…",
+    "note": "Aucun paiement à cette étape — nous confirmons par téléphone.",
+    "error": "Erreur, veuillez réessayer.",
+    "types": {
+      "private": "Événement privé",
+      "privateDesc": "Anniversaire, fête de famille à domicile.",
+      "public": "Événement public",
+      "publicDesc": "École, festival, place de village."
+    },
+    "form": {
+      "type": "Type d'événement",
+      "service": "Service",
+      "servicePlaceholder": "Choisissez un service",
+      "customService": "Précisez le service",
+      "customServicePlaceholder": "Décrivez votre idée",
+      "children": "Nombre d'enfants",
+      "eventName": "Nom de l'événement",
+      "eventNamePlaceholder": "Ex. Anniversaire de Yasmine",
+      "name": "Votre nom",
+      "namePlaceholder": "Nom et prénom",
+      "phone": "Téléphone",
+      "phonePlaceholder": "+216 …",
+      "email": "Email (optionnel)",
+      "emailPlaceholder": "Votre email",
+      "location": "Lieu",
+      "locationPlaceholder": "Ville, adresse ou nom du lieu",
+      "preferredDate": "Date souhaitée",
+      "preferredTime": "Horaire préféré",
+      "flexible": "Je suis flexible",
+      "notes": "Notes",
+      "notesPlaceholder": "Âges, thème, contraintes…"
+    },
+    "prefer": {
+      "title": "Votre préférence, pas une contrainte",
+      "text": "Indiquez ce qui vous arrange. Seif vous appelle et convient avec vous de l'heure exacte."
+    },
+    "steps": {
+      "title": "Comment ça se passe",
+      "s1": "Vous envoyez le formulaire avec vos préférences.",
+      "s2": "Seif vous appelle pour convenir du créneau exact.",
+      "s3": "La caravane arrive avec le matériel — vous profitez."
+    },
+    "errors": {
+      "service": "Choisissez un service",
+      "name": "Nom requis (min. 2 caractères)",
+      "email": "Email invalide",
+      "phone": "Numéro invalide",
+      "phoneRequired": "Téléphone requis pour vous rappeler",
+      "location": "Lieu requis",
+      "children": "Entre 1 et 20 enfants"
+    },
+    "success": {
+      "title": "Demande enregistrée !",
+      "text": "Seif vous appelle très vite pour fixer l'heure exacte. Gardez cette référence.",
+      "again": "Nouvelle demande",
+      "call": "Appeler maintenant"
+    }
+  }
+}
